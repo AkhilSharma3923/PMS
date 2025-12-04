@@ -1,0 +1,175 @@
+# **📘 Project Management Platform — Full API Endpoint Table**
+
+### **Auth APIs**
+
+| Module | Method | Endpoint                           | Controller     | Description                |
+| ------ | ------ | ---------------------------------- | -------------- | -------------------------- |
+☑️ | Auth   | POST   | /api/v1/auth/register              | registerUser   | Register a new user        |
+☑️ | Auth   | POST   | /api/v1/auth/login                 | loginUser      | Login and issue JWT        |
+☑️ | Auth   | POST   | /api/v1/auth/logout                | logoutUser     | Logout and clear cookies   |
+☑️ | Auth   | GET    | /api/v1/auth/me                    | getCurrentUser | Get logged-in user profile |
+
+
+--- optional user -------------
+| Auth   | PATCH  | /api/v1/auth/update-profile        | updateProfile  | Update profile info        |
+| Auth   | PATCH  | /api/v1/auth/change-password       | changePassword | Update password            |
+| Auth   | POST   | /api/v1/auth/forgot-password       | forgotPassword | Send reset link            |
+| Auth   | POST   | /api/v1/auth/reset-password/:token | resetPassword  | Reset password             |
+
+---
+
+### **User APIs**
+
+| Module | Method | Endpoint          | Controller        | Description              |
+| ------ | ------ | ----------------- | ----------------- | ------------------------ |
+☑️ | Users  | GET    | /api/v1/users     | getAllUsers       | Admin: get all users     |
+☑️ | Users  | GET    | /api/v1/users/:id | getUserById       | Get user profile         |
+| Users  | PUT    | /api/v1/users/:id | updateUserProfile | Update profile or avatar |
+
+---
+
+### **Workspace APIs**
+
+| Module     | Method | Endpoint                        | Controller           | Description               |
+| ---------- | ------ | ------------------------------- | -------------------- | ------------------------- |
+☑️ | Workspaces | POST   | /api/v1/workspaces              | createWorkspace      | Create workspace          |
+☑️ | Workspaces | GET    | /api/v1/workspaces              | getWorkspaces        | Workspaces of user        |
+☑️ | Workspaces | GET    | /api/v1/workspaces/:id          | getWorkspaceDetails  | Workspace info            |
+☑️ | Workspaces | GET    | /api/v1/workspaces/:id/projects | getWorkspaceProjects | All projects of workspace |
+☑️ | Workspaces | GET    | /api/v1/workspaces/:id/stats    | getWorkspaceStats    | Analytics                 |
+☑️ | Workspaces | PATCH  | /api/v1/workspaces/:id          | updateWorkspace      | Update workspace          |
+☑️ | Workspaces | DELETE | /api/v1/workspaces/:id          | deleteWorkspace      | Delete workspace          |
+
+
+
+
+
+### **Workspace Members**
+
+| Module     | Method | Endpoint                                       | Controller                | Description        |
+| ---------- | ------ | ---------------------------------------------- | ------------------------- | ------------------ |
+| Workspaces | POST   | /api/v1/workspaces/:id/invite                  | inviteUserToWorkspace     | Invite via email   |
+| Workspaces | PATCH  | /api/v1/workspaces/:id/remove-member/:memberId | removeWorkspaceMember     | Remove member      |
+| Workspaces | PATCH  | /api/v1/workspaces/:id/update-role/:memberId   | updateWorkspaceMemberRole | Change member role |
+
+---
+
+### **Project APIs**
+
+| Module   | Method | Endpoint             | Controller        | Description          |
+| -------- | ------ | -------------------- | ----------------- | -------------------- |
+☑️ | Projects | POST   | /api/v1/projects     | createProject     | Create project       |
+☑️ | Projects | GET    | /api/v1/projects     | getProjects       | Projects of user     |
+☑️ | Projects | GET    | /api/v1/projects/:id | getProjectDetails | Full project details |
+☑️ | Projects | PATCH  | /api/v1/projects/:id | updateProject     | Update project       |
+☑️ | Projects | DELETE | /api/v1/projects/:id | deleteProject     | Delete project       |
+
+
+### **Project Utilities**
+
+| Module   | Method | Endpoint                   | Controller      | Description         |
+| -------- | ------ | -------------------------- | --------------- | ------------------- |
+☑️ | Projects | GET    | /api/v1/projects/:id/tasks | getProjectTasks | Tasks under project |
+☑️ | Projects | GET    | /api/v1/projects/:id/stats | getProjectStats | Project analytics   |
+
+### **Project Members**
+
+| Module   | Method | Endpoint                                     | Controller              | Description        |
+| -------- | ------ | -------------------------------------------- | ----------------------- | ------------------ |
+☑️ | Projects | POST   | /api/v1/projects/:id/members                 | addProjectMember        | Add project member |
+☑️ | Projects | PATCH  | /api/v1/projects/:id/remove-member/:memberId | removeProjectMember     | Remove member      |
+☑️ | Projects | PATCH  | /api/v1/projects/:id/update-role/:memberId   | updateProjectMemberRole | Update member role |
+
+---
+
+### **Task APIs**
+
+| Module | Method | Endpoint                             | Controller          | Description          |
+| ------ | ------ | ------------------------------------ | ------------------- | -------------------- |
+☑️ | Tasks  | POST   | /api/v1/tasks                        | createTask          | Create task          |
+☑️ | Tasks  | GET    | /api/v1/tasks/:id                    | getTaskDetails      | Task details         |
+☑️ | Tasks  | PATCH  | /api/v1/tasks/:id                    | updateTask          | Update task          |
+☑️ | Tasks  | DELETE | /api/v1/tasks/:id                    | deleteTask          | Delete task          |
+☑️ | Tasks  | GET    | /api/v1/tasks                        | getUserTasks        | Assigned tasks       |
+☑️ | Tasks  | PATCH  | /api/v1/tasks/:id/status             | updateTaskStatus    | Change status        |
+☑️ | Tasks  | GET    | /api/v1/tasks/project/:projectId     | getTasksByProject   | Tasks in project     |
+☑️ | Tasks  | PATCH  | /api/v1/tasks/:id/assign             | assignTask          | Assign users         |
+
+☑️ | Tasks  | PATCH  | /api/v1/tasks/:id/unassign/:userId   | unassignTask        | Remove assigned user |
+☑️ updateTaskPriority, getCommentsByTaskId,
+
+
+| Tasks  | GET    | /api/v1/tasks/workspace/:workspaceId | getTasksByWorkspace | Dashboard tasks      |
+---
+
+### **Comment APIs**
+
+| Module   | Method | Endpoint                 | Controller      | Description       |
+| -------- | ------ | ------------------------ | --------------- | ----------------- |
+☑️ | Comments | POST   | /api/v1/comments/:taskId | addComment      | Add comment       |
+☑️ | Comments | GET    | /api/v1/comments/:taskId | getTaskComments | Get task comments |
+☑️ | Comments | PATCH  | /api/v1/comments/:id     | updateComment   | Edit comment      |
+☑️ | Comments | DELETE | /api/v1/comments/:id     | deleteComment   | Delete comment    |
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### **Invitation APIs**
+
+| Module      | Method | Endpoint                          | Controller         | Description         |
+| ----------- | ------ | --------------------------------- | ------------------ | ------------------- |
+| Invitations | POST   | /api/v1/invitations/send          | sendInvitation     | Send invitation     |
+| Invitations | GET    | /api/v1/invitations               | getUserInvitations | Get pending invites |
+| Invitations | POST   | /api/v1/invitations/accept/:token | acceptInvitation   | Accept invite       |
+| Invitations | POST   | /api/v1/invitations/reject/:token | rejectInvitation   | Reject invite       |
+
+---
+
+### **Activity Log APIs**
+
+| Module     | Method | Endpoint                                  | Controller             | Description               |
+| ---------- | ------ | ----------------------------------------- | ---------------------- | ------------------------- |
+| Activities | GET    | /api/v1/activities                        | getUserActivities      | User's activities         |
+| Activities | GET    | /api/v1/activities/workspace/:workspaceId | getWorkspaceActivities | Workspace activities      |
+| Activities | GET    | /api/v1/activities/project/:projectId     | getProjectActivities   | Project activities        |
+| Activities | POST   | /api/v1/activities                        | createActivity         | Internal activity logging |
+| Activities | DELETE | /api/v1/activities/:id                    | deleteActivity         | Delete activity (admin)   |
+
+---
+
